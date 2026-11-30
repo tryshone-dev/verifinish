@@ -1,4 +1,4 @@
-# Known limitations draft
+# Known limitations
 
 - State, reservations, receipts, and audit events exist only in process memory.
 - Restarting the process can execute the same operation again.
@@ -18,4 +18,3 @@
 - The API and receipt schema may change before `1.0`.
 
 These limitations are compatible with an experimental alpha only when they are prominent. They are not compatible with a production-readiness claim.
-

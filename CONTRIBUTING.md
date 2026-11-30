@@ -15,7 +15,7 @@ Thank you for helping test the completion-contract idea. The most useful contrib
 Requirements: Node.js 22 or newer.
 
 ```sh
-npm install
+npm ci
 npm run verify
 ```
 

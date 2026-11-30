@@ -1,9 +1,10 @@
-# Proposed GitHub metadata
+# Published GitHub metadata
 
 - Account: `tryshone-dev`
-- Repository name: `verifinish` (not reserved; legal clearance remains preliminary)
-- Visibility: Public after final owner authorization
+- Repository: [`tryshone-dev/verifinish`](https://github.com/tryshone-dev/verifinish)
+- Visibility: Public
 - License: Apache-2.0
+- Published release: [`v0.1.0-alpha.1`](https://github.com/tryshone-dev/verifinish/releases/tag/v0.1.0-alpha.1)
 
 Description:
 
@@ -16,4 +17,4 @@ Topics:
 Release tag: `v0.1.0-alpha.1`  
 Release title: `Verifinish 0.1.0-alpha.1 — experimental alpha`
 
-Do not create a public repository or remote from this document. Apply the metadata only after the remaining blockers are resolved and the owner authorizes publication of the exact final commit.
+The name remains subject to the residual trademark risks in `docs/name-review.md`; publication is not legal clearance. npm publication has not occurred.
