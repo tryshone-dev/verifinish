@@ -72,7 +72,15 @@ The first `npm run verify:release` reproduced the known machine-level defect in 
 
 The package dry-run includes only built core modules and maps, package metadata, the Apache license, README, security/limitations documents, and quick-start guide. It excludes tests, demo, integration dependencies, environment files, Git metadata, and private project material.
 
-The final package size, entry count, npm shasum, SHA-256 digest, and clean-consumer result are recorded after the final documentation and history scan. `private: true` intentionally remains in `package.json`; npm publication requires a separate reviewed commit and authorization.
+Final artifact inspection produced:
+
+- 33 files;
+- 24,336 bytes packed and 99,861 bytes unpacked;
+- npm shasum `64b8fb3cd925a958cc928eec027a3e8df782d190`;
+- SHA-256 `8613fddc26fa8e376e9711217571ece963c55487684a469f34327f5c0d1c007f`; and
+- a clean temporary ESM consumer that installed the tarball and imported all five documented entry-point functions/classes.
+
+`private: true` intentionally remains in `package.json`; npm publication requires a separate reviewed commit and authorization.
 
 ## G. Secret and proprietary-material review
 
@@ -80,7 +88,7 @@ The repository's pattern scan found no configured credential, private-key, absol
 
 An initial working-tree scan reported three generic-key false positives on synthetic idempotency example strings (including generated output). The synthetic example identifiers were shortened without changing core behavior. A repeat Gitleaks working-tree scan then reported **no leaks**.
 
-The complete initialized Git history scan and final current-tree scan are recorded after the initial local commits. Scanner reports remain outside the repository. No private business-application file or Git history is included or modified.
+The final Gitleaks working-tree scan and `git log -p --all` scan both reported **no leaks** across the clean repository's two commits. Scanner reports remain outside the repository. No private business-application file or Git history is included or modified.
 
 ## H. Repository and publication plan
 
@@ -91,17 +99,16 @@ Intended metadata:
 - release: `v0.1.0-alpha.1`
 - npm version: `0.1.0-alpha.1` under the `alpha` dist-tag if separately authorized
 
-The exact gated commands and required public claims are in `docs/publication-instructions.md`. No remote is configured and no public repository, release, tag, or npm package has been created.
+The exact gated commands and required public claims are in `docs/publication-instructions.md`. The local repository uses the authenticated public GitHub identity `tryshone-dev` and its GitHub noreply address, preventing the configured private email from entering commit history. No remote is configured and no public repository, release, tag, or npm package has been created.
 
 ## I. Remaining blockers
 
 1. Replace the private security and conduct-contact placeholders and confirm realistic response targets.
 2. Obtain professional Verifinish name clearance or record the owner's informed acceptance of residual risk, including the `VERTINISH` result.
 3. Repeat GitHub/npm availability immediately before reservation.
-4. Complete the local full-history secret scan and record the final commit/package digests.
-5. Obtain explicit owner authorization for the exact final commit and GitHub publication.
-6. Obtain separate authorization before changing `private: true` or publishing to npm.
+4. Obtain explicit owner authorization for the exact final commit and GitHub publication.
+5. Obtain separate authorization before changing `private: true` or publishing to npm.
 
 ## J. Recommendation
 
-**REVISE for public experimental alpha; NO-GO for production.** No core expansion is needed. Close the contact, name, history-scan, and exact-artifact authorization gates, rerun the release commands, and then seek final publication authorization.
+**REVISE for public experimental alpha; NO-GO for production.** No core expansion is needed. Close the contact, name, and exact-artifact authorization gates, rerun the release commands after any change, and then seek final publication authorization.
