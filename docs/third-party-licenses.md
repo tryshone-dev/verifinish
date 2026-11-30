@@ -31,7 +31,7 @@ The integration lockfile contains 106 third-party package entries with declared 
 - `actions/checkout@v4` — MIT
 - `actions/setup-node@v4` — MIT
 
-These actions are referenced by the workflow and are not vendored. For stronger supply-chain control, pin reviewed commit SHAs before publication and use a dependency updater to review future changes.
+These actions are referenced by the workflow and are not vendored. For stronger supply-chain control, pin reviewed commit SHAs in a future maintenance pull request and use a dependency updater to review future changes.
 
 ## Standard governance documents
 

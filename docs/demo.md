@@ -1,9 +1,9 @@
-# Demonstration script draft
+# Demonstration script
 
 Run from the repository root:
 
 ```sh
-npm install
+npm ci
 npm run demo
 ```
 

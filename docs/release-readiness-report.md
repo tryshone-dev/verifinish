@@ -1,5 +1,7 @@
 # Phase 5 final publication-readiness report
 
+> **Historical pre-publication snapshot:** This report records the candidate assessment as of 2026-11-29. The owner subsequently approved the response targets, accepted the residual naming risk, and authorized the exact candidate. Verifinish `0.1.0-alpha.1` was publicly released on 2026-11-30. Statements below describing unresolved publication gates or the absence of a public repository are retained as historical findings, not current status.
+
 Status date: 2026-11-29 (America/Detroit)  
 Project: Verifinish  
 Candidate: `0.1.0-alpha.1`  

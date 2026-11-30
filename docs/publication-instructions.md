@@ -1,90 +1,53 @@
-# Publication instructions — final authorization required
+# Publication record and maintenance instructions
 
-These commands are a runbook, not authorization. Do not execute remote-creation, push, visibility, release, or npm-publish steps until every blocker in `docs/publication-checklist.md` is closed and the owner approves the exact final commit and artifact.
+Verifinish `0.1.0-alpha.1` was published on 2026-11-30 as an experimental GitHub prerelease:
 
-## Intended public metadata
+- repository: [`tryshone-dev/verifinish`](https://github.com/tryshone-dev/verifinish)
+- release: [`v0.1.0-alpha.1`](https://github.com/tryshone-dev/verifinish/releases/tag/v0.1.0-alpha.1)
+- release commit: `790eefb09ac7329350bade2f54c40eec873ef430`
+- artifact: `verifinish-0.1.0-alpha.1.tgz`
+- artifact SHA-256: `31189d353f1f4795add8d35cdd3d7771765c1c360dfdacdf668f73ac6a55e379`
+- license: Apache-2.0
 
-- Account: `tryshone-dev`
-- Repository: `verifinish`
-- Visibility: Public
-- Description: `A lightweight verification layer that requires AI agents to prove completion before reporting success.`
-- Release: `v0.1.0-alpha.1`
-- npm package: `verifinish`
-- License: Apache-2.0
-- Topics: `ai-agents`, `agent-reliability`, `typescript`, `outcome-verification`, `idempotency`, `human-in-the-loop`, `execution-receipts`, `agent-tools`, `verification`, `experimental-alpha`
+The original public-creation runbook has been completed and should not be rerun.
 
-## 1. Resolve blockers locally
+## Preserve the published release
 
-1. Confirm that `verifinish@gmail.com` is monitored for private security and conduct reports.
-2. Approve `legal/VERIFINISH-NAME-RISK-ACCEPTANCE.md` or obtain professional name clearance.
-3. Confirm the five-business-day acknowledgement and ten-business-day triage targets.
-4. Keep `private: true` until a separate npm publication decision.
+Do not move or overwrite tag `v0.1.0-alpha.1`, replace its attached artifact, or amend its release commit. Documentation corrections and future development belong in reviewed pull requests. Any changed package artifact requires a new version, a new checksum, complete verification, and explicit release authorization.
 
-## 2. Reproduce the release checks
+## Protected maintenance workflow
 
-From the repository root:
+Start changes from current public `main` and use a branch:
 
 ```sh
+git fetch origin main
+git switch -c <descriptive-branch> origin/main
 npm ci
 npm --prefix integrations/openai-agents ci
 npm run verify:release
-npm audit
-npm --prefix integrations/openai-agents audit
-gitleaks dir --redact --no-banner .
-gitleaks git --redact --no-banner --log-opts="--all" .
-npm pack --dry-run
-git status --short
-git log -1 --show-signature --format=fuller
+git diff --check
+git commit -s
+git push -u origin <descriptive-branch>
+gh pr create --repo tryshone-dev/verifinish
 ```
 
-Build the actual tarball with an isolated npm cache if the local cache is not trustworthy, compute its SHA-256 digest, install it in an empty temporary ESM project, and import the documented public API. Record the exact commit and digest in the final authorization record.
+Wait for required `verify` CI and review before merging. `main` requires a current CI result, one approval, resolved conversations, linear history, and DCO sign-off for web commits. Force pushes and branch deletion are disabled.
 
-## 3. Confirm the exact candidate
+## Security and governance
 
-Before asking for publication authorization, require an empty `git status --short`, record `git rev-parse HEAD`, inspect the tarball, and record its SHA-256. Confirm that GitHub CLI is authenticated as the authorized account:
+Private vulnerability reporting is enabled. If it is unavailable, reports go to `verifinish@gmail.com`. The project aims to acknowledge reports within five business days and provide a triage update within ten business days.
 
-```sh
-gh api user --jq .login
-```
+The owner accepted the documented residual naming risk. That decision is not professional trademark clearance; `docs/name-review.md` remains applicable.
 
-The result must be exactly `tryshone-dev`. Repeat the GitHub and npm exact-name checks immediately before publication. Stop if `tryshone-dev/verifinish` has become unavailable or any candidate file changes.
+## npm publication remains disabled
 
-## 4. Public GitHub publication — do not run without final authorization
+`package.json` retains `private: true`. Verifinish has not been published to the npm registry, and `npm install verifinish` is not a supported installation command for this release. Use the verified GitHub release artifact documented in `README.md`.
 
-Present the owner with:
+Do not run `npm publish` or remove `private: true` without a separate reviewed change, new artifact inspection, and explicit owner authorization.
 
-- final repository URL and private visibility;
-- exact commit SHA;
-- Gitleaks working-tree and full-history results;
-- CI result;
-- package file list and SHA-256 digest;
-- final name-review decision; and
-- all public contacts and policy text.
+## Required alpha disclosures
 
-Only after explicit approval of the exact commit and package SHA-256, run the following from the clean repository root. These commands create a public repository; they are intentionally not executed during release preparation.
-
-```sh
-git tag -a v0.1.0-alpha.1 -m "Verifinish 0.1.0-alpha.1"
-gh repo create tryshone-dev/verifinish --public --description "A lightweight verification layer that requires AI agents to prove completion before reporting success." --source . --remote origin --push
-git push origin v0.1.0-alpha.1
-gh repo edit tryshone-dev/verifinish --enable-issues=true --enable-wiki=false --add-topic ai-agents,agent-reliability,typescript,outcome-verification,idempotency,human-in-the-loop,execution-receipts,agent-tools,verification,experimental-alpha
-gh api --method PUT repos/tryshone-dev/verifinish/private-vulnerability-reporting
-gh release create v0.1.0-alpha.1 --repo tryshone-dev/verifinish --title "Verifinish 0.1.0-alpha.1 — experimental alpha" --notes-file docs/releases/v0.1.0-alpha.1.md
-```
-
-If the authenticated account is not `tryshone-dev`, the repository is no longer available, or any command fails, stop. Do not change accounts, choose another repository, or publish a partial release. If the owner requires cryptographic tag signing, replace the annotated-tag command with `git tag -s` only after confirming a trusted signing key is configured.
-
-After creation, confirm the detected license is Apache-2.0, enable required CI and branch protection for `main`, prevent force pushes and branch deletion, and require reviewed pull requests and signed-off commits or a DCO check. Confirm the public CI run passes before announcing the release. Review the mutable `actions/checkout@v4` and `actions/setup-node@v4` risk; pin reviewed commit SHAs if that is the owner's policy.
-
-## 5. npm publication remains disabled
-
-`package.json` retains `private: true`. Do not run `npm publish`, remove that field, or reserve the package as part of this GitHub release. Any future npm publication requires a separate owner decision, a reviewed commit, a new artifact digest, and a new authorization.
-
-Never publish `0.1.0-alpha.1` as npm `latest`.
-
-## Required public claims
-
-Keep these disclosures prominent:
+Keep these limitations prominent in public documentation:
 
 - restarting the process loses in-memory reservations and can permit duplicate execution;
 - duplicate suppression applies only inside one live engine instance;

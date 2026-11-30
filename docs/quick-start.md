@@ -1,6 +1,12 @@
 # Quick start
 
-The import below uses the proposed package name. The package remains private and unpublished until naming, ownership, and licensing are approved.
+Verifinish `0.1.0-alpha.1` is publicly available under Apache-2.0 from its GitHub release. Install the published artifact:
+
+```sh
+npm install "https://github.com/tryshone-dev/verifinish/releases/download/v0.1.0-alpha.1/verifinish-0.1.0-alpha.1.tgz"
+```
+
+This command was verified in a clean Node.js 22 ESM project. Verifinish has not been published to the npm registry; `npm install verifinish` is not supported for this release. The release artifact SHA-256 is `31189d353f1f4795add8d35cdd3d7771765c1c360dfdacdf668f73ac6a55e379`.
 
 ```ts
 import {

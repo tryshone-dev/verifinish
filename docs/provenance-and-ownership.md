@@ -1,7 +1,7 @@
 # Source provenance and ownership inventory
 
-Status date: 2026-11-29  
-Release candidate: Verifinish `0.1.0-alpha.1`
+- Status date: 2026-11-30
+- Release: Verifinish `0.1.0-alpha.1`
 
 This inventory records observable facts and the owner's stated authorization. It is not an independent legal opinion or authenticated chain-of-title review.
 

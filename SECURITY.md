@@ -14,7 +14,7 @@ Do not open a public issue for a suspected vulnerability. Use the repository's *
 - the impact, including whether an external side effect occurred; and
 - any suggested mitigation.
 
-The proposed service targets are acknowledgement within five business days and a triage update within ten business days. These targets remain subject to final owner approval before publication.
+The project aims to acknowledge reports within five business days and provide a triage update within ten business days.
 
 ## Security model
 

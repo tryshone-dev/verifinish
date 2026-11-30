@@ -1,7 +1,7 @@
 # Verifinish name review
 
 Search date: 2026-11-29 (America/Detroit)  
-Proposed repository and npm name: `verifinish`
+Published GitHub name and unregistered npm name: `verifinish`
 
 This is a preliminary knockout search, not legal clearance, a trademark opinion, or a guarantee of availability. It does not cover all unregistered use, state records, company names, domains, app stores, source-code registries, languages, or target markets.
 
@@ -23,16 +23,11 @@ Other visible fuzzy WIPO results included `ZEROFINISH` and automotive-refinish m
 
 No exact collision was found in the checked sources. The primary unresolved item is the registered **VERTINISH** similarity surfaced by WIPO, plus the normal gaps in common-law and target-market searching. The difference in wording, geography, and observed Class 5 goods may reduce practical concern for a software library, but only a qualified trademark review can assess similarity, related goods, expansion zones, and target markets.
 
-## Release decision
+## Release decision and residual risk
 
-Treat `Verifinish` as **provisionally available but not legally cleared**. Before publication, the owner should either:
+Treat `Verifinish` as **selected and published, but not legally cleared**. On 2026-11-30, the owner explicitly accepted the residual naming risk documented here and authorized the public GitHub release. `legal/VERIFINISH-NAME-RISK-ACCEPTANCE.md` records that instruction and the exact approved artifact.
 
-1. obtain professional clearance for the intended jurisdictions and software/services classes (commonly including Nice Classes 9 and 42); or
-2. explicitly accept the residual naming risk after reviewing this report and confirm the final public name in writing.
-
-Repeat npm and GitHub availability checks immediately before reservation. A successful search does not reserve a name.
-
-The owner has selected Verifinish as the intended public product name. `legal/VERIFINISH-NAME-RISK-ACCEPTANCE.md` contains the prepared informed-acceptance statement. The statement remains unapproved until the owner explicitly accepts it for the exact release commit and package artifact; name selection alone is not recorded as acceptance of the residual legal risk.
+The acceptance is an informed owner decision, not legal clearance or a trademark opinion. Professional clearance for intended jurisdictions and software/services classes, commonly including Nice Classes 9 and 42, remains recommended. The existing **VERTINISH** result and gaps in common-law and target-market searching remain unresolved.
 
 ## Primary sources
 

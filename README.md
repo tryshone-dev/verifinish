@@ -1,6 +1,6 @@
 # Verifinish
 
-> **Experimental alpha release candidate:** the owner has authorized Apache-2.0, but this repository and npm package have not been published. The name still requires final legal clearance, a private reporting contact is not yet configured, and publication still requires explicit approval of the final commit and package.
+> **Public experimental alpha:** Verifinish `0.1.0-alpha.1` is available from the [public GitHub repository](https://github.com/tryshone-dev/verifinish) under the [Apache License 2.0](./LICENSE). The package has not been published to the npm registry.
 
 An agent saying “done” is not evidence that an external action completed.
 
@@ -36,13 +36,24 @@ proposal → authorize → reserve → execute → EXECUTED_UNVERIFIED / AMBIGUO
 
 ## Install
 
-After an authorized public release, install with:
+Install the verified GitHub release artifact directly:
 
 ```sh
-npm install verifinish
+npm install "https://github.com/tryshone-dev/verifinish/releases/download/v0.1.0-alpha.1/verifinish-0.1.0-alpha.1.tgz"
 ```
 
-That command is not expected to work until publication occurs. For this local candidate, run `npm install` in the repository root.
+That URL was tested in a clean ESM project with Node.js 22. To verify the artifact before installation:
+
+```sh
+curl -L -o verifinish-0.1.0-alpha.1.tgz \
+  "https://github.com/tryshone-dev/verifinish/releases/download/v0.1.0-alpha.1/verifinish-0.1.0-alpha.1.tgz"
+printf '%s  %s\n' \
+  '31189d353f1f4795add8d35cdd3d7771765c1c360dfdacdf668f73ac6a55e379' \
+  'verifinish-0.1.0-alpha.1.tgz' | shasum -a 256 -c -
+npm install ./verifinish-0.1.0-alpha.1.tgz
+```
+
+Verifinish has **not** been published to the npm registry, so `npm install verifinish` is not a supported installation command for this release.
 
 Requires Node.js 22 or newer.
 
@@ -88,8 +99,8 @@ The core has zero runtime dependencies. An isolated OpenAI Agents SDK example de
 ## Verify locally
 
 ```sh
-npm install
-npm --prefix integrations/openai-agents install
+npm ci
+npm --prefix integrations/openai-agents ci
 npm run verify
 npm run integration:openai-agents
 ```
@@ -129,7 +140,7 @@ Do not use the alpha as the sole control for payments, destructive operations, r
 
 Licensed under the [Apache License 2.0](./LICENSE). The repository records the owner's authorization as an attestation, not independent legal verification. See the [provenance inventory](./docs/provenance-and-ownership.md) and [authorization record](./legal/APACHE-2.0-AUTHORIZATION.md).
 
-## Release documents
+## Release and project documents
 
 - [Architecture](./docs/architecture.md)
 - [Threat model](./docs/threat-model.md)
@@ -138,5 +149,5 @@ Licensed under the [Apache License 2.0](./LICENSE). The repository records the o
 - [Demonstration](./docs/demo.md)
 - [Known limitations](./KNOWN_LIMITATIONS.md)
 - [Alpha release notes](./docs/releases/v0.1.0-alpha.1.md)
-- [Release-readiness report](./docs/release-readiness-report.md)
-- [Publication checklist](./docs/publication-checklist.md)
+- [Historical pre-publication readiness report](./docs/release-readiness-report.md)
+- [Completed publication record](./docs/publication-checklist.md)

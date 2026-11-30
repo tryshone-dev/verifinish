@@ -8,7 +8,7 @@ The example intentionally invokes the tool locally, so it requires no model call
 
 ```sh
 cd integrations/openai-agents
-npm install
+npm ci
 npm run demo
 ```
 
