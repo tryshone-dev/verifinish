@@ -1,14 +1,12 @@
 # Security policy
 
-> Release blocker: replace `<OWNER-PROVIDED-PRIVATE-CONTACT>` with a monitored private contact or remove the fallback after confirming GitHub private vulnerability reporting is enabled and sufficient.
-
 ## Supported versions
 
 Version `0.1.0-alpha.1` is an experimental alpha for evaluation only. No version is supported for production use.
 
 ## Reporting a vulnerability
 
-Do not open a public issue for a suspected vulnerability. Use the repository's **Security** tab and private vulnerability reporting. If that channel is unavailable, send the report to `<OWNER-PROVIDED-PRIVATE-CONTACT>` with:
+Do not open a public issue for a suspected vulnerability. Use the repository's **Security** tab and private vulnerability reporting. If that channel is unavailable, send the report to [verifinish@gmail.com](mailto:verifinish@gmail.com) with:
 
 - the affected version or commit;
 - a minimal reproduction;
@@ -16,7 +14,7 @@ Do not open a public issue for a suspected vulnerability. Use the repository's *
 - the impact, including whether an external side effect occurred; and
 - any suggested mitigation.
 
-The intended service targets are acknowledgement within five business days and a triage update within ten business days. The owner must confirm those commitments and the fallback contact before publication.
+The proposed service targets are acknowledgement within five business days and a triage update within ten business days. These targets remain subject to final owner approval before publication.
 
 ## Security model
 

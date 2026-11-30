@@ -1,6 +1,9 @@
 # Proposed GitHub metadata
 
-Repository name: `verifinish` (not reserved; legal clearance remains preliminary)
+- Account: `tryshone-dev`
+- Repository name: `verifinish` (not reserved; legal clearance remains preliminary)
+- Visibility: Public after final owner authorization
+- License: Apache-2.0
 
 Description:
 

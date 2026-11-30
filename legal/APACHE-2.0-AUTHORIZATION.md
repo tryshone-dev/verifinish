@@ -26,4 +26,4 @@ No contradictory ownership claim or incompatible source license was found in the
 
 The authorization covers project-owned source, tests, examples, configuration, and documentation in this release candidate. Third-party materials retain their own terms, as recorded in `docs/third-party-licenses.md`.
 
-This authorization permits licensing preparation; it does not authorize a public GitHub repository, public remote, GitHub release, or npm publication. The owner must separately approve the exact final commit and package artifact after the remaining name and contact blockers are resolved.
+This authorization permits licensing preparation; it does not authorize a public GitHub repository, public remote, GitHub release, or npm publication. The owner must separately approve the exact final commit and package artifact after the response-target and name-risk gates are resolved.

@@ -7,7 +7,7 @@ Repository target: `verifinish`
 
 ## A. Decision summary
 
-**REVISE before publication.** The software and release package are technically credible for a clearly labeled experimental alpha, and the owner has authorized Apache-2.0. Public release remains blocked by missing private security/conduct contacts, an unresolved final name-risk decision, and the required final owner authorization for the exact commit and package artifact.
+**REVISE before publication.** The software and release package are technically credible for a clearly labeled experimental alpha, and the owner has authorized Apache-2.0. The project contact is now configured. Public release remains blocked by final approval of the proposed response targets, explicit approval of the prepared name-risk acceptance statement (or professional clearance), and final owner authorization for the exact commit and package artifact.
 
 This is not a production-readiness decision. The in-memory design loses idempotency reservations on restart and can execute the same external action again. Verifinish does not provide exactly-once execution, durable crash recovery, authenticated trust boundaries, or tamper-evident audit history.
 
@@ -33,7 +33,7 @@ Narrow point-in-time searches found no exact `Verifinish` collision in npm, GitH
 
 WIPO's fuzzy search returned 24 similar results. The highest displayed result was **VERTINISH**, registered in India in Nice Class 5 (registration 4184511, May 23, 2019). That differs in spelling, observed goods class, and market, but it is an unresolved similarity—not legal clearance. Common-law, state, company-name, domain, app-store, language, and complete target-market searches were not performed.
 
-Conclusion: provisionally available, not legally cleared or reserved. See `docs/name-review.md`.
+The owner selected Verifinish as the intended public product name. Conclusion: provisionally available, not legally cleared or reserved. The prepared statement in `legal/VERIFINISH-NAME-RISK-ACCEPTANCE.md` must still be explicitly approved for the exact candidate, or professional clearance obtained. See `docs/name-review.md`.
 
 ## D. Governance and security preparation
 
@@ -42,7 +42,7 @@ Conclusion: provisionally available, not legally cleared or reserved. See `docs/
 - `CODE_OF_CONDUCT.md` adopts Contributor Covenant 2.1.
 - The pull-request template requires testing, provenance, DCO, and claim review.
 
-Two owner-supplied private contacts are still placeholders. GitHub private vulnerability reporting is the intended primary security channel, but the fallback security contact and private conduct-report channel must be real and monitored. The owner must also confirm the proposed five-business-day acknowledgement and ten-business-day triage targets.
+GitHub private vulnerability reporting is the intended primary security channel. The fallback security contact and private conduct-report channel are both `verifinish@gmail.com`. The owner must still confirm that the proposed five-business-day acknowledgement and ten-business-day triage targets are realistic.
 
 ## E. Technical verification
 
@@ -75,9 +75,9 @@ The package dry-run includes only built core modules and maps, package metadata,
 Final artifact inspection produced:
 
 - 33 files;
-- 24,336 bytes packed and 99,861 bytes unpacked;
-- npm shasum `64b8fb3cd925a958cc928eec027a3e8df782d190`;
-- SHA-256 `8613fddc26fa8e376e9711217571ece963c55487684a469f34327f5c0d1c007f`; and
+- 24,244 bytes packed and 99,663 bytes unpacked;
+- npm shasum `a90ea4b07e8cc4a4c56610b42190a0efeb801c16`;
+- SHA-256 `31189d353f1f4795add8d35cdd3d7771765c1c360dfdacdf668f73ac6a55e379`; and
 - a clean temporary ESM consumer that installed the tarball and imported all five documented entry-point functions/classes.
 
 `private: true` intentionally remains in `package.json`; npm publication requires a separate reviewed commit and authorization.
@@ -88,13 +88,15 @@ The repository's pattern scan found no configured credential, private-key, absol
 
 An initial working-tree scan reported three generic-key false positives on synthetic idempotency example strings (including generated output). The synthetic example identifiers were shortened without changing core behavior. A repeat Gitleaks working-tree scan then reported **no leaks**.
 
-The final Gitleaks working-tree scan and `git log -p --all` scan both reported **no leaks** across the clean repository's two commits. Scanner reports remain outside the repository. No private business-application file or Git history is included or modified.
+The final Gitleaks working-tree scan and `git log -p --all` scan both reported **no leaks** across the clean repository's three commits. Scanner reports remain outside the repository. No private business-application file or Git history is included or modified.
 
 ## H. Repository and publication plan
 
 Intended metadata:
 
 - repository: `verifinish`
+- account: `tryshone-dev`
+- visibility: Public after final authorization
 - description: `A lightweight verification layer that requires AI agents to prove completion before reporting success.`
 - release: `v0.1.0-alpha.1`
 - npm version: `0.1.0-alpha.1` under the `alpha` dist-tag if separately authorized
@@ -103,12 +105,12 @@ The exact gated commands and required public claims are in `docs/publication-ins
 
 ## I. Remaining blockers
 
-1. Replace the private security and conduct-contact placeholders and confirm realistic response targets.
-2. Obtain professional Verifinish name clearance or record the owner's informed acceptance of residual risk, including the `VERTINISH` result.
+1. Confirm the proposed five-business-day acknowledgement and ten-business-day triage targets.
+2. Obtain professional Verifinish name clearance or explicitly approve the prepared owner acceptance statement covering the residual risk, including the `VERTINISH` result.
 3. Repeat GitHub/npm availability immediately before reservation.
 4. Obtain explicit owner authorization for the exact final commit and GitHub publication.
-5. Obtain separate authorization before changing `private: true` or publishing to npm.
+5. Keep npm publication disabled and `private: true`; any future npm release requires a separate reviewed change and authorization.
 
 ## J. Recommendation
 
-**REVISE for public experimental alpha; NO-GO for production.** No core expansion is needed. Close the contact, name, and exact-artifact authorization gates, rerun the release commands after any change, and then seek final publication authorization.
+**REVISE for public experimental alpha; NO-GO for production.** No core expansion is needed. Close the response-target, name-risk, and exact-artifact authorization gates, rerun the release commands after any change, and then seek final publication authorization.

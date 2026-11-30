@@ -32,6 +32,8 @@ Treat `Verifinish` as **provisionally available but not legally cleared**. Befor
 
 Repeat npm and GitHub availability checks immediately before reservation. A successful search does not reserve a name.
 
+The owner has selected Verifinish as the intended public product name. `legal/VERIFINISH-NAME-RISK-ACCEPTANCE.md` contains the prepared informed-acceptance statement. The statement remains unapproved until the owner explicitly accepts it for the exact release commit and package artifact; name selection alone is not recorded as acceptance of the residual legal risk.
+
 ## Primary sources
 
 - [npm package page pattern](https://www.npmjs.com/package/verifinish)
