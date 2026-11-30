@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            integrations/openai-agents/package-lock.json
+
+      - name: Install core development dependencies
+        run: npm ci
+
+      - name: Install isolated OpenAI Agents SDK example
+        run: npm --prefix integrations/openai-agents ci
+
+      - name: Run tests, coverage, simulation, demo, and SDK integration
+        run: npm run verify:all
+
+      - name: Scan proposed publication contents
+        run: npm run release:scan
+
+      - name: Inspect package contents
+        run: npm pack --dry-run

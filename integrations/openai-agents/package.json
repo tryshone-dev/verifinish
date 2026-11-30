@@ -1,0 +1,19 @@
+{
+  "name": "verifinish-openai-agents-example",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "npm run build && node dist/integration.js"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.5.0",
+    "verifinish": "file:../..",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}

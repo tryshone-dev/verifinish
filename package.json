@@ -1,0 +1,51 @@
+{
+  "name": "verifinish",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "A lightweight verification layer that requires AI agents to prove completion before reporting success.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "SECURITY.md",
+    "KNOWN_LIMITATIONS.md",
+    "docs/quick-start.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-reliability",
+    "outcome-verification",
+    "idempotency",
+    "human-in-the-loop",
+    "execution-receipts",
+    "typescript"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "coverage": "npm run build && node --experimental-test-coverage --test-coverage-include='dist/src/**/*.js' --test-coverage-exclude='dist/src/index.js' --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 --test dist/test/*.test.js",
+    "demo": "npm run build && node dist/demo/comparison.js",
+    "integration:openai-agents": "npm --prefix integrations/openai-agents run demo",
+    "release:scan": "node scripts/release-scan.mjs",
+    "verify": "npm run coverage && npm run demo",
+    "verify:all": "npm run verify && npm run integration:openai-agents",
+    "verify:release": "npm run verify:all && npm run release:scan && npm pack --dry-run --cache .npm-cache"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
